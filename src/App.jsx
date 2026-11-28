@@ -46,6 +46,19 @@ function tiempoDesde(fecha) {
 function esVideo(url) {
   return /\.(mp4|mov|webm|m4v)(\?|$)/i.test(url || "")
 }
+function esVideo(url) {
+  return /\.(mp4|mov|webm|m4v)(\?|$)/i.test(url || "")
+}
+
+function estiloEncuadreHistoria(m, n) {
+  const e = (m.historia_encuadre || [])[n] || { x: 50, y: 50, zoom: 1 }
+  const posicion = `${e.x}% ${e.y}%`
+  return {
+    objectPosition: posicion,
+    transform: `scale(${e.zoom})`,
+    transformOrigin: posicion,
+  }
+}
 function iniciales(nombre) {
   return nombre
     .split(" ")

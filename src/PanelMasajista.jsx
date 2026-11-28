@@ -15,7 +15,26 @@ const limitesPorCategoria = {
   "super-premium": { fotos: 15, historias: 5 },
   vip: { fotos: 20, historias: 8 },
 }
+const VEINTICUATRO_HORAS = 24 * 60 * 60 * 1000
 
+function limpiarHistorias(m) {
+  const fotos = m.foto_historia || []
+  const encuadres = m.historia_encuadre || []
+  const fechas = m.historia_fechas || []
+  const respaldo = m.historia_actualizada_en
+  const resultado = { fotos: [], encuadres: [], fechas: [] }
+
+  fotos.forEach((url, n) => {
+    const fecha = fechas[n] || respaldo
+    if (!fecha) return
+    if (Date.now() - new Date(fecha).getTime() >= VEINTICUATRO_HORAS) return
+    resultado.fotos.push(url)
+    resultado.encuadres.push(encuadres[n] || { x: 50, y: 50, zoom: 1 })
+    resultado.fechas.push(fecha)
+  })
+
+  return resultado
+}
 function PanelMasajista() {
   const navigate = useNavigate()
   const [usuario, setUsuario] = useState(null)

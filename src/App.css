@@ -1656,3 +1656,27 @@ body {
   color: rgba(240,235,227,0.55);
   font-weight: 400;
 }
+.historia-imagen-wrapper {
+  overflow: hidden;
+}
+
+.historia-sonido {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(0,0,0,0.55);
+  border: 1px solid rgba(232,200,118,0.4);
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.historia-sonido:hover {
+  background: rgba(0,0,0,0.8);
+}

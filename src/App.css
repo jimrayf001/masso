@@ -1849,3 +1849,21 @@ body {
     gap: 14px;
   }
 }
+@media (max-width: 768px) {
+  .story-item {
+    width: 94px;
+  }
+
+  .story-ring {
+    width: 88px;
+    height: 88px;
+  }
+
+  .story-avatar {
+    font-size: 22px;
+  }
+
+  .story-nombre {
+    max-width: 90px;
+  }
+}

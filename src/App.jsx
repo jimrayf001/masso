@@ -404,6 +404,43 @@ function App() {
     }
   }
 
+  const irAPersonaHistoria = (p) => {
+    setHistoriaPersona(p)
+    setHistoriaIndice(0)
+    setHistoriaAbierta(historiasVisibles[p])
+  }
+
+  const renderPreviewHistoria = (p, offset) => {
+    const m = historiasVisibles[p]
+    if (!m || !m.foto_historia || m.foto_historia.length === 0) return null
+    const url = m.foto_historia[0]
+    const lejana = Math.abs(offset) === 2
+
+    return (
+      <div
+        key={`preview-${offset}`}
+        className={lejana ? "historia-preview historia-preview-lejana" : "historia-preview"}
+        onClick={(e) => { e.stopPropagation(); irAPersonaHistoria(p) }}
+      >
+        {esVideo(url) ? (
+          <video src={url + "#t=0.1"} muted playsInline preload="metadata" style={estiloEncuadreHistoria(m, 0)} />
+        ) : (
+          <img src={url} alt={m.nombre} style={estiloEncuadreHistoria(m, 0)} />
+        )}
+        <div className="historia-preview-info">
+          {m.foto_perfil && (
+            <img
+              src={m.foto_perfil}
+              alt=""
+              className="historia-preview-avatar"
+              style={{ objectPosition: `${m.foto_pos_x ?? 50}% ${m.foto_pos_y ?? 0}%` }}
+            />
+          )}
+          <span>{m.nombre}</span>
+        </div>
+      </div>
+    )
+  }
   const abrirGaleria = (masajista, indiceInicial) => {
     const fotos = [
       ...(masajista.foto_perfil ? [masajista.foto_perfil] : []),

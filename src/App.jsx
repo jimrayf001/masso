@@ -862,9 +862,7 @@ function App() {
                       style={estiloEncuadreHistoria(historiaAbierta, historiaIndice)}
                     />
                   )}
-                  {historiaAbierta.foto_historia.length > 1 && (
-                    <button className="historia-flecha historia-flecha-der" onClick={siguienteImagenHistoria}>›</button>
-                  )}
+                  <button className="historia-flecha historia-flecha-der" onClick={siguienteImagenHistoria}>›</button>
                 </div>
               ) : (
                 <div className="historia-body">

@@ -926,6 +926,7 @@ function App() {
                 Ver perfil completo
               </button>
             </motion.div>
+            {[1, 2].map(o => renderPreviewHistoria(historiaPersona + o, o))}
           </motion.div>
         )}
       </AnimatePresence>

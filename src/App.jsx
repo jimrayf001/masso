@@ -43,6 +43,9 @@ function tiempoDesde(fecha) {
   if (horas === 1) return "hace 1 h"
   return `hace ${horas} h`
 }
+function esVideo(url) {
+  return /\.(mp4|mov|webm|m4v)(\?|$)/i.test(url || "")
+}
 function iniciales(nombre) {
   return nombre
     .split(" ")

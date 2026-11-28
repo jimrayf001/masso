@@ -855,7 +855,7 @@ function App() {
                 )}
               </div>
               <button className="modal-cerrar" onClick={() => setHistoriaAbierta(null)}>✕</button>
-              <div className="historia-header">
+              <div className="historia-header historia-header-clicable" onClick={irAFichaDesdeHistoria} title="Ver perfil">
                 {historiaAbierta.foto_perfil ? (
                   <span className="historia-avatar historia-avatar-foto">
                     <img

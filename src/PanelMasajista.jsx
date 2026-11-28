@@ -345,6 +345,7 @@ const aplicarMarcaAgua = (file) => {
       foto_pos_y: Number(form.foto_pos_y),
       foto_zoom: Number(form.foto_zoom),
       historia_encuadre: form.foto_historia.map((_, n) => form.historia_encuadre[n] || { x: 50, y: 50, zoom: 1 }),
+            historia_fechas: form.foto_historia.map((_, n) => form.historia_fechas[n] || new Date().toISOString()),
       ...(historiaCambio && form.foto_historia.length > 0 ? { historia_actualizada_en: new Date().toISOString() } : {}),
     }
 

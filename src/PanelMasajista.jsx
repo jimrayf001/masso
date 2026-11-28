@@ -789,7 +789,7 @@ const aplicarMarcaAgua = (file) => {
                 {subiendoHistoria ? "Subiendo..." : "Agregar imagen de historia"}
                 <input
                   type="file"
-                  accept="image/*"
+                  accept="image/*,video/mp4,video/quicktime,video/webm"
                   multiple
                   onChange={manejarFotosHistoria}
                   hidden

@@ -382,7 +382,7 @@ function App() {
       const fotos = m.foto_historia || []
       const encuadres = m.historia_encuadre || []
       const fechas = m.historia_fechas || []
-      const vigentes = { foto_historia: [], historia_encuadre: [] }
+      const vigentes = { foto_historia: [], historia_encuadre: [], historia_fechas: [] }
 
       fotos.forEach((url, n) => {
         const fecha = fechas[n] || m.historia_actualizada_en

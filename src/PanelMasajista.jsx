@@ -263,6 +263,10 @@ const aplicarMarcaAgua = (file) => {
           ...f,
           foto_historia: [...f.foto_historia, ...nuevasUrls],
           historia_encuadre: [...actuales, ...nuevasUrls.map(() => ({ x: 50, y: 50, zoom: 1 }))],
+                    historia_fechas: [
+            ...f.foto_historia.map((_, n) => f.historia_fechas[n] || new Date().toISOString()),
+            ...nuevasUrls.map(() => new Date().toISOString()),
+          ],
         }
       })
     } catch (err) {

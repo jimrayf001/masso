@@ -800,12 +800,7 @@ function App() {
 
               <button
                 className="btn-primary large full historia-cta"
-                onClick={() => {
-                  sessionStorage.setItem("masso-scroll", String(window.scrollY))
-                  const destino = historiaAbierta.id
-                  setHistoriaAbierta(null)
-                  navigate(`/perfil/${destino}`)
-                }}
+                onClick={() => { setPerfilAbierto(historiaAbierta); setHistoriaAbierta(null) }}
               >
                 Ver perfil completo
               </button>

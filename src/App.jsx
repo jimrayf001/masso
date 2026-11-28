@@ -295,6 +295,16 @@ function App() {
     window.addEventListener("keydown", alPresionar)
     return () => window.removeEventListener("keydown", alPresionar)
   }, [historiaAbierta, historiaIndice, historiaPersona])
+    useEffect(() => {
+    if (!galeriaAbierta) return
+    const alPresionar = (e) => {
+      if (e.key === "ArrowRight") siguienteFotoGaleria()
+      else if (e.key === "ArrowLeft") anteriorFotoGaleria()
+      else if (e.key === "Escape") setGaleriaAbierta(null)
+    }
+    window.addEventListener("keydown", alPresionar)
+    return () => window.removeEventListener("keydown", alPresionar)
+  }, [galeriaAbierta])
   const cargarMasajistas = async () => {
     const { data, error } = await supabase
       .from("masajistas")

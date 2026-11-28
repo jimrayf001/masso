@@ -784,6 +784,15 @@ function App() {
           >
             <motion.div
               className="historia-card"
+              key={historiaPersona}
+              onTouchStart={(e) => { toqueInicio.current = e.touches[0].clientX }}
+              onTouchEnd={(e) => {
+                if (toqueInicio.current === null) return
+                const dx = e.changedTouches[0].clientX - toqueInicio.current
+                toqueInicio.current = null
+                if (dx < -50) siguienteImagenHistoria()
+                else if (dx > 50) anteriorImagenHistoria()
+              }}
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}

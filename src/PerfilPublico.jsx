@@ -66,12 +66,24 @@ function PerfilPublico() {
   const [guardandoFavorito, setGuardandoFavorito] = useState(false)
   const [saliendo, setSaliendo] = useState(false)
   const tabsRef = useRef(null)
+  const subirAlInicio = () => {
+    if (window.lenis) {
+      window.lenis.scrollTo(0, { immediate: true, force: true })
+    } else {
+      window.scrollTo(0, 0)
+    }
+  }
+
   useEffect(() => {
-    window.scrollTo(0, 0)
+    subirAlInicio()
     cargarMasajista()
     cargarResenas()
     cargarUsuario()
   }, [id])
+
+  useEffect(() => {
+    if (!cargando) subirAlInicio()
+  }, [cargando])
 
   const cargarMasajista = async () => {
     const { data, error } = await supabase

@@ -283,7 +283,7 @@ function App() {
 
     window.addEventListener("wheel", alGirar, { passive: true })
     return () => window.removeEventListener("wheel", alGirar)
-  }, [historiaAbierta])
+  }, [historiaAbierta, historiaIndice, historiaPersona])
     useEffect(() => {
     if (!historiaAbierta) return
     const alPresionar = (e) => {
@@ -293,7 +293,7 @@ function App() {
     }
     window.addEventListener("keydown", alPresionar)
     return () => window.removeEventListener("keydown", alPresionar)
-  }, [historiaAbierta])
+  }, [historiaAbierta, historiaIndice, historiaPersona])
   const cargarMasajistas = async () => {
     const { data, error } = await supabase
       .from("masajistas")

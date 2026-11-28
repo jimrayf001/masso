@@ -382,7 +382,7 @@ function PerfilPublico() {
           </div>
         </div>
 
-        <div className="perfil-tabs">
+        <div className="perfil-tabs" ref={tabsRef}>
           <button
             className={pestana === "galeria" ? "perfil-tab perfil-tab-activa" : "perfil-tab"}
             onClick={() => setPestana("galeria")}

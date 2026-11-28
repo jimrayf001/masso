@@ -419,7 +419,7 @@ function App() {
     return (
       <div
         key={`preview-${offset}`}
-        className={lejana ? "historia-preview historia-preview-lejana" : "historia-preview"}
+        className={`historia-preview ${lejana ? "historia-preview-lejana" : ""} historia-preview-${offset < 0 ? "izq" : "der"}${Math.abs(offset)}`}
         onClick={(e) => { e.stopPropagation(); irAPersonaHistoria(p) }}
       >
         {esVideo(url) ? (

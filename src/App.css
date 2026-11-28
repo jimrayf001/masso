@@ -1999,3 +1999,39 @@ body {
     margin-bottom: 36px;
   }
 }
+@media (min-width: 901px) {
+  .historia-preview {
+    position: absolute;
+    top: 50%;
+    margin: 0;
+    transform: translateY(-50%) scale(0.88);
+  }
+
+  .historia-preview:hover {
+    transform: translateY(-50%) scale(0.92);
+  }
+
+  .historia-preview-lejana {
+    transform: translateY(-50%) scale(0.8);
+  }
+
+  .historia-preview-lejana:hover {
+    transform: translateY(-50%) scale(0.84);
+  }
+
+  .historia-preview-izq1 {
+    right: calc(50% + 200px);
+  }
+
+  .historia-preview-izq2 {
+    right: calc(50% + 410px);
+  }
+
+  .historia-preview-der1 {
+    left: calc(50% + 200px);
+  }
+
+  .historia-preview-der2 {
+    left: calc(50% + 410px);
+  }
+}

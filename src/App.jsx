@@ -234,12 +234,16 @@ function App() {
       requestAnimationFrame(() => window.scrollTo(0, parseInt(guardado)))
     }
   }, [cargandoMasajistas, entro])
-    useEffect(() => {
+  useEffect(() => {
     const hayVentana = historiaAbierta || quizAbierto || contactoAbierto
     if (hayVentana) {
       window.lenis?.stop()
       document.body.style.overflow = "hidden"
     } else {
+      window.lenis?.start()
+      document.body.style.overflow = ""
+    }
+    return () => {
       window.lenis?.start()
       document.body.style.overflow = ""
     }

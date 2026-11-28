@@ -581,47 +581,48 @@ function App() {
               </motion.div>
             )}
 
-            <div className="filtros-wrapper">
-              <div className="filtro-grupo">
-                <span className="filtro-label">Disponibilidad</span>
-                <div className="filtro-botones">
-                  <button
-                    className={filtroDisponible === "todas" ? "filtro-btn-activo" : "filtro-btn"}
-                    onClick={() => setFiltroDisponible("todas")}
-                  >
-                    Todas
-                  </button>
-                  <button
-                    className={filtroDisponible === "en-linea" ? "filtro-btn-activo" : "filtro-btn"}
-                    onClick={() => setFiltroDisponible("en-linea")}
-                  >
-                    ● En línea
-                  </button>
-                  <button
-                    className={filtroDisponible === "ocupadas" ? "filtro-btn-activo" : "filtro-btn"}
-                    onClick={() => setFiltroDisponible("ocupadas")}
-                  >
-                    Ocupadas
-                  </button>
-                </div>
-              </div>
+            <div className="filtros-barra">
+              <button className="chip chip-destacado" onClick={abrirQuiz}>
+                ✨ Servicio ideal
+              </button>
 
-              <div className="filtro-grupo">
-                <span className="filtro-label">Comuna</span>
+              <span className="chips-separador" />
+
+              <button
+                className={filtroDisponible === "todas" ? "chip chip-activo" : "chip"}
+                onClick={() => setFiltroDisponible("todas")}
+              >
+                Todas
+              </button>
+              <button
+                className={filtroDisponible === "en-linea" ? "chip chip-activo" : "chip"}
+                onClick={() => setFiltroDisponible("en-linea")}
+              >
+                <span className="chip-punto chip-punto-verde" />
+                En línea
+              </button>
+              <button
+                className={filtroDisponible === "ocupadas" ? "chip chip-activo" : "chip"}
+                onClick={() => setFiltroDisponible("ocupadas")}
+              >
+                <span className="chip-punto chip-punto-rojo" />
+                Ocupadas
+              </button>
+
+              <span className="chips-separador" />
+
+              <label className={filtroComuna !== "Todas" ? "chip chip-select chip-activo" : "chip chip-select"}>
+                📍
                 <select
-                  className="filtro-select"
                   value={filtroComuna}
                   onChange={(e) => setFiltroComuna(e.target.value)}
                 >
                   {comunasDisponibles.map(c => (
-                    <option key={c} value={c}>{c}</option>
+                    <option key={c} value={c}>{c === "Todas" ? "Todas las comunas" : c}</option>
                   ))}
                 </select>
-              </div>
-
-              <button className="btn-quiz" onClick={abrirQuiz}>
-                ✨ Ubica tu servicio ideal
-              </button>
+                <span className="chip-flecha">▾</span>
+              </label>
             </div>
 
             {cargandoMasajistas ? (

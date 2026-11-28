@@ -235,7 +235,7 @@ function App() {
     }
   }, [cargandoMasajistas, entro])
   useEffect(() => {
-    const hayVentana = historiaAbierta || quizAbierto || contactoAbierto
+    const hayVentana = historiaAbierta || quizAbierto || contactoAbierto || perfilAbierto
     if (hayVentana) {
       window.lenis?.stop()
       document.body.style.overflow = "hidden"

@@ -346,11 +346,24 @@ function App() {
     setGaleriaIndice(idx => (idx - 1 + galeriaAbierta.length) % galeriaAbierta.length)
   }
 
-  const historiasVisibles = masajistas.filter(m => {
-    if (!m.historia_actualizada_en) return true
-    const horasTranscurridas = (Date.now() - new Date(m.historia_actualizada_en).getTime()) / (1000 * 60 * 60)
-    return horasTranscurridas < 24
-  })
+  const historiasVisibles = masajistas
+    .map(m => {
+      const fotos = m.foto_historia || []
+      const encuadres = m.historia_encuadre || []
+      const fechas = m.historia_fechas || []
+      const vigentes = { foto_historia: [], historia_encuadre: [] }
+
+      fotos.forEach((url, n) => {
+        const fecha = fechas[n] || m.historia_actualizada_en
+        if (!fecha) return
+        if (Date.now() - new Date(fecha).getTime() >= 24 * 60 * 60 * 1000) return
+        vigentes.foto_historia.push(url)
+        vigentes.historia_encuadre.push(encuadres[n] || { x: 50, y: 50, zoom: 1 })
+      })
+
+      return { ...m, ...vigentes }
+    })
+    .filter(m => m.foto_historia.length > 0)
 
   const ordenCategorias = ["vip", "super-premium", "premium", "basica"]
 

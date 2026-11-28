@@ -281,6 +281,7 @@ const aplicarMarcaAgua = (file) => {
       ...f,
       foto_historia: f.foto_historia.filter((_, i) => i !== index),
       historia_encuadre: f.historia_encuadre.filter((_, i) => i !== index),
+            historia_fechas: f.historia_fechas.filter((_, i) => i !== index),
     }))
   }
 

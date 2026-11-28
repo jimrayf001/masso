@@ -247,7 +247,7 @@ function App() {
       window.lenis?.start()
       document.body.style.overflow = ""
     }
-  }, [historiaAbierta, quizAbierto, contactoAbierto])
+  }, [historiaAbierta, quizAbierto, contactoAbierto, perfilAbierto])
 
   useEffect(() => {
     if (!historiaAbierta) return

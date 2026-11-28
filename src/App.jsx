@@ -375,6 +375,7 @@ function App() {
 
   const abrirHistoria = (m, i) => {
     setHistoriaIndice(0)
+    setHistoriaPersona(i)
     setHistoriaAbierta({ ...m, promo: m.promocion_activa || promosDemo[i % promosDemo.length] })
   }
 

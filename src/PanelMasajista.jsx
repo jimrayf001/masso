@@ -250,10 +250,22 @@ const aplicarMarcaAgua = (file) => {
   }
 
   const quitarFotoHistoria = (index) => {
+    setHistoriaAjustando(null)
     setForm(f => ({
       ...f,
-      foto_historia: f.foto_historia.filter((_, i) => i !== index)
+      foto_historia: f.foto_historia.filter((_, i) => i !== index),
+      historia_encuadre: f.historia_encuadre.filter((_, i) => i !== index),
     }))
+  }
+
+  const encuadreDeHistoria = (n) => form.historia_encuadre[n] || { x: 50, y: 50, zoom: 1 }
+
+  const cambiarEncuadreHistoria = (campo, valor) => {
+    setForm(f => {
+      const lista = f.foto_historia.map((_, n) => f.historia_encuadre[n] || { x: 50, y: 50, zoom: 1 })
+      lista[historiaAjustando] = { ...lista[historiaAjustando], [campo]: Number(valor) }
+      return { ...f, historia_encuadre: lista }
+    })
   }
 
   const manejarFotosLocal = async (e) => {

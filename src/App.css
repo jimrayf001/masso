@@ -1651,3 +1651,8 @@ body {
   top: 12px;
   z-index: 2;
 }
+.historia-tiempo {
+  font-size: 12px;
+  color: rgba(240,235,227,0.55);
+  font-weight: 400;
+}

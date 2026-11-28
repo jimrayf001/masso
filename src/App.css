@@ -1606,3 +1606,42 @@ body {
   object-fit: cover;
   display: block;
 }
+.story-item {
+  width: 92px;
+}
+
+.story-ring {
+  width: 84px;
+  height: 84px;
+  padding: 3px;
+}
+
+.story-avatar {
+  font-size: 22px;
+}
+
+.story-nombre {
+  font-size: 12px;
+  max-width: 88px;
+}
+
+@media (max-width: 768px) {
+  .story-item {
+    width: 76px;
+  }
+
+  .story-ring {
+    width: 70px;
+    height: 70px;
+    padding: 2.5px;
+  }
+
+  .story-avatar {
+    font-size: 18px;
+  }
+
+  .story-nombre {
+    font-size: 11px;
+    max-width: 72px;
+  }
+}

@@ -831,7 +831,7 @@ function App() {
 
               {historiaAbierta.foto_historia && historiaAbierta.foto_historia.length > 0 ? (
                 <div className="historia-imagen-wrapper">
-                  {historiaAbierta.foto_historia.length > 1 && (
+                  {(historiaIndice > 0 || historiaPersona > 0) && (
                     <button className="historia-flecha historia-flecha-izq" onClick={anteriorImagenHistoria}>‹</button>
                   )}
                   {esVideo(historiaAbierta.foto_historia[historiaIndice]) ? (

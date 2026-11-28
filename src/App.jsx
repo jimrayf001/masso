@@ -206,6 +206,8 @@ function App() {
   const [cargandoMasajistas, setCargandoMasajistas] = useState(true)
   const [historiaAbierta, setHistoriaAbierta] = useState(null)
   const [historiaIndice, setHistoriaIndice] = useState(0)
+    const [historiaPersona, setHistoriaPersona] = useState(0)
+  const toqueInicio = useRef(null)
     const [historiaSilenciada, setHistoriaSilenciada] = useState(true)
   const [galeriaAbierta, setGaleriaAbierta] = useState(null)
   const [galeriaIndice, setGaleriaIndice] = useState(0)

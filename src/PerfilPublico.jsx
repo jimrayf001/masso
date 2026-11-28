@@ -549,6 +549,53 @@ function PerfilPublico() {
             </div>
           </div>
         )}
+
+        {pestana !== "comentarios" && (
+          <div className="perfil-comentarios-final">
+            <div className="perfil-divisor">
+              <span className="perfil-divisor-linea" />
+              <span className="perfil-comentarios-titulo">
+                Comentarios {resenas.length > 0 && `(${resenas.length})`}
+              </span>
+              <span className="perfil-divisor-linea" />
+            </div>
+
+            {promedioEstrellas && (
+              <div className="perfil-comentarios-resumen">
+                <span className="perfil-comentarios-promedio">{promedioEstrellas}</span>
+                <Estrellas calificacion={Math.round(promedioEstrellas)} />
+              </div>
+            )}
+
+            {resenas.length === 0 ? (
+              <p className="perfil-vacio perfil-vacio-centro">Aún no hay comentarios. ¡Sé el primero en dejar uno!</p>
+            ) : (
+              <div className="resenas-lista">
+                {resenas.slice(0, 3).map((r) => (
+                  <div key={r.id} className="resena-item">
+                    <div className="resena-item-header">
+                      <span className="resena-item-nombre">{r.cliente_nombre}</span>
+                      <Estrellas calificacion={r.calificacion} />
+                    </div>
+                    {r.comentario && <p className="resena-item-comentario">{r.comentario}</p>}
+                    {r.respuesta_masajista && (
+                      <div className="resena-respuesta">
+                        <span className="resena-respuesta-label">Respuesta de {masajista.nombre}:</span>
+                        <p>{r.respuesta_masajista}</p>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div className="perfil-comentarios-accion">
+              <button className="perfil-ver-comentarios" onClick={irAComentarios}>
+                {resenas.length > 3 ? `Ver los ${resenas.length} comentarios` : "Escribir un comentario"}
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       <AnimatePresence>

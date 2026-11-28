@@ -686,6 +686,14 @@ const aplicarMarcaAgua = (file) => {
                         }}
                       />
                       <button type="button" className="btn-quitar-foto" onClick={() => quitarFotoHistoria(i)}>✕</button>
+                                            <span className="historia-vence">
+                        {(() => {
+                          const fecha = form.historia_fechas[i]
+                          if (!fecha) return "Nueva"
+                          const horas = Math.ceil((VEINTICUATRO_HORAS - (Date.now() - new Date(fecha).getTime())) / 3600000)
+                          return horas <= 1 ? "Vence en menos de 1 h" : `Vence en ${horas} h`
+                        })()}
+                      </span>
                     </div>
                     <button
                       type="button"

@@ -760,15 +760,30 @@ const aplicarMarcaAgua = (file) => {
               <div className="encuadre-box encuadre-box-historia">
                 <p className="encuadre-titulo">Ajusta cómo se ve la historia {historiaAjustando + 1}</p>
                 <div className="encuadre-historia">
-                  <img
-                    src={form.foto_historia[historiaAjustando]}
-                    alt="Vista previa de la historia"
-                    style={{
-                      objectPosition: `${encuadreDeHistoria(historiaAjustando).x}% ${encuadreDeHistoria(historiaAjustando).y}%`,
-                      transform: `scale(${encuadreDeHistoria(historiaAjustando).zoom})`,
-                      transformOrigin: `${encuadreDeHistoria(historiaAjustando).x}% ${encuadreDeHistoria(historiaAjustando).y}%`,
-                    }}
-                  />
+                  {esVideo(form.foto_historia[historiaAjustando]) ? (
+                    <video
+                      src={form.foto_historia[historiaAjustando]}
+                      muted
+                      playsInline
+                      loop
+                      autoPlay
+                      style={{
+                        objectPosition: `${encuadreDeHistoria(historiaAjustando).x}% ${encuadreDeHistoria(historiaAjustando).y}%`,
+                        transform: `scale(${encuadreDeHistoria(historiaAjustando).zoom})`,
+                        transformOrigin: `${encuadreDeHistoria(historiaAjustando).x}% ${encuadreDeHistoria(historiaAjustando).y}%`,
+                      }}
+                    />
+                  ) : (
+                    <img
+                      src={form.foto_historia[historiaAjustando]}
+                      alt="Vista previa de la historia"
+                      style={{
+                        objectPosition: `${encuadreDeHistoria(historiaAjustando).x}% ${encuadreDeHistoria(historiaAjustando).y}%`,
+                        transform: `scale(${encuadreDeHistoria(historiaAjustando).zoom})`,
+                        transformOrigin: `${encuadreDeHistoria(historiaAjustando).x}% ${encuadreDeHistoria(historiaAjustando).y}%`,
+                      }}
+                    />
+                  )}
                 </div>
 
                 {encuadreDeHistoria(historiaAjustando).zoom === 1 && (

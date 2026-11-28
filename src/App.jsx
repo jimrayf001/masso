@@ -390,6 +390,7 @@ function App() {
         if (Date.now() - new Date(fecha).getTime() >= 24 * 60 * 60 * 1000) return
         vigentes.foto_historia.push(url)
         vigentes.historia_encuadre.push(encuadres[n] || { x: 50, y: 50, zoom: 1 })
+                vigentes.historia_fechas.push(fecha)
       })
 
       return { ...m, ...vigentes }

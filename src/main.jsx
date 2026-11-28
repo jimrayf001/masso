@@ -20,6 +20,7 @@ if (!reducirMovimiento) {
     smoothWheel: true,
   })
 
+  window.lenis = lenis
   function animar(tiempo) {
     lenis.raf(tiempo)
     requestAnimationFrame(animar)

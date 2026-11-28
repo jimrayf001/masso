@@ -959,3 +959,60 @@
   object-fit: cover;
   display: block;
 }
+.perfil-comentarios-final {
+  margin-top: 50px;
+}
+
+.perfil-comentarios-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #e8c876;
+  white-space: nowrap;
+}
+
+.perfil-comentarios-resumen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.perfil-comentarios-promedio {
+  font-size: 34px;
+  font-weight: 700;
+  font-family: sans-serif;
+  color: #ffffff;
+}
+
+.perfil-comentarios-resumen .estrella-llena,
+.perfil-comentarios-resumen .estrella-vacia {
+  font-size: 20px;
+}
+
+.perfil-comentarios-accion {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.perfil-ver-comentarios {
+  background: transparent;
+  border: 1px solid rgba(232,200,118,0.5);
+  color: #e8c876;
+  padding: 12px 26px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-family: sans-serif;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.perfil-ver-comentarios:hover {
+  background: rgba(232,200,118,0.12);
+}
+
+.perfil-tabs {
+  scroll-margin-top: 80px;
+}

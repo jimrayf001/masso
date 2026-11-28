@@ -668,7 +668,7 @@ const aplicarMarcaAgua = (file) => {
 
           <div className="panel-card panel-card-full">
             <h3 className="panel-card-titulo">Imágenes para historias ({form.foto_historia.length}/3)</h3>
-            <p className="panel-card-desc">Estas imágenes aparecen cuando alguien hace clic en tu círculo en el carrusel de historias. Puedes subir hasta 3.</p>
+            <p className="panel-card-desc">Estas imágenes aparecen cuando alguien hace clic en tu círculo en el carrusel de historias. Puedes subir hasta 3, y cada una dura 24 horas desde que la subes.</p>
 
             <div className="fotos-historia-grid">
               {form.foto_historia.map((url, i) => {

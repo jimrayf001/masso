@@ -643,13 +643,78 @@ const aplicarMarcaAgua = (file) => {
             <p className="panel-card-desc">Estas imágenes aparecen cuando alguien hace clic en tu círculo en el carrusel de historias. Puedes subir hasta 3.</p>
 
             <div className="fotos-historia-grid">
-              {form.foto_historia.map((url, i) => (
-                <div key={i} className="foto-historia-item">
-                  <img src={url} alt={`Historia ${i + 1}`} />
-                  <button type="button" className="btn-quitar-foto" onClick={() => quitarFotoHistoria(i)}>✕</button>
-                </div>
-              ))}
+              {form.foto_historia.map((url, i) => {
+                const e = encuadreDeHistoria(i)
+                return (
+                  <div key={i} className="historia-item-wrap">
+                    <div className="foto-historia-item">
+                      <img
+                        src={url}
+                        alt={`Historia ${i + 1}`}
+                        style={{
+                          objectPosition: `${e.x}% ${e.y}%`,
+                          transform: `scale(${e.zoom})`,
+                          transformOrigin: `${e.x}% ${e.y}%`,
+                        }}
+                      />
+                      <button type="button" className="btn-quitar-foto" onClick={() => quitarFotoHistoria(i)}>✕</button>
+                    </div>
+                    <button
+                      type="button"
+                      className={historiaAjustando === i ? "btn-ajustar-historia btn-ajustar-activo" : "btn-ajustar-historia"}
+                      onClick={() => setHistoriaAjustando(historiaAjustando === i ? null : i)}
+                    >
+                      {historiaAjustando === i ? "Cerrar" : "Ajustar"}
+                    </button>
+                  </div>
+                )
+              })}
             </div>
+
+            {historiaAjustando !== null && form.foto_historia[historiaAjustando] && (
+              <div className="encuadre-box encuadre-box-historia">
+                <p className="encuadre-titulo">Ajusta cómo se ve la historia {historiaAjustando + 1}</p>
+                <div className="encuadre-historia">
+                  <img
+                    src={form.foto_historia[historiaAjustando]}
+                    alt="Vista previa de la historia"
+                    style={{
+                      objectPosition: `${encuadreDeHistoria(historiaAjustando).x}% ${encuadreDeHistoria(historiaAjustando).y}%`,
+                      transform: `scale(${encuadreDeHistoria(historiaAjustando).zoom})`,
+                      transformOrigin: `${encuadreDeHistoria(historiaAjustando).x}% ${encuadreDeHistoria(historiaAjustando).y}%`,
+                    }}
+                  />
+                </div>
+
+                {encuadreDeHistoria(historiaAjustando).zoom === 1 && (
+                  <p className="encuadre-ayuda">Si la foto no se mueve hacia algún lado, aumenta primero el zoom.</p>
+                )}
+
+                <label className="encuadre-control encuadre-control-libre">
+                  <span>Horizontal</span>
+                  <input type="range" min="0" max="100" value={encuadreDeHistoria(historiaAjustando).x} onChange={(ev) => cambiarEncuadreHistoria("x", ev.target.value)} />
+                </label>
+
+                <label className="encuadre-control encuadre-control-libre">
+                  <span>Vertical</span>
+                  <input type="range" min="0" max="100" value={encuadreDeHistoria(historiaAjustando).y} onChange={(ev) => cambiarEncuadreHistoria("y", ev.target.value)} />
+                </label>
+
+                <label className="encuadre-control encuadre-control-libre">
+                  <span>Zoom</span>
+                  <input type="range" min="1" max="2.5" step="0.05" value={encuadreDeHistoria(historiaAjustando).zoom} onChange={(ev) => cambiarEncuadreHistoria("zoom", ev.target.value)} />
+                </label>
+
+                <div className="encuadre-botones">
+                  <button type="button" className="encuadre-reset" onClick={() => { cambiarEncuadreHistoria("x", 50); cambiarEncuadreHistoria("y", 50); cambiarEncuadreHistoria("zoom", 1) }}>
+                    Restablecer
+                  </button>
+                  <button type="button" className="encuadre-reset" onClick={() => setHistoriaAjustando(null)}>
+                    Listo
+                  </button>
+                </div>
+              </div>
+            )}
 
             {form.foto_historia.length < 3 && (
               <label className="btn-upload">

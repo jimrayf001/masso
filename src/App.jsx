@@ -403,7 +403,13 @@ function App() {
       setHistoriaAbierta(anterior)
     }
   }
-
+  const irAFichaDesdeHistoria = () => {
+    if (!historiaAbierta) return
+    sessionStorage.setItem("masso-scroll", String(window.scrollY))
+    const destino = historiaAbierta.id
+    setHistoriaAbierta(null)
+    navigate(`/perfil/${destino}`)
+  }
   const irAPersonaHistoria = (p) => {
     setHistoriaPersona(p)
     setHistoriaIndice(0)

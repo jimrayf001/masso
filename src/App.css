@@ -1802,3 +1802,50 @@ body {
     font-size: 12px;
   }
 }
+.story-item {
+  width: 108px;
+}
+
+.story-ring {
+  width: 100px;
+  height: 100px;
+  padding: 3px;
+}
+
+.story-avatar {
+  font-size: 26px;
+}
+
+.story-nombre {
+  font-size: 13px;
+  max-width: 104px;
+}
+
+.stories-track {
+  gap: 20px;
+}
+
+@media (max-width: 768px) {
+  .story-item {
+    width: 86px;
+  }
+
+  .story-ring {
+    width: 80px;
+    height: 80px;
+    padding: 3px;
+  }
+
+  .story-avatar {
+    font-size: 20px;
+  }
+
+  .story-nombre {
+    font-size: 12px;
+    max-width: 82px;
+  }
+
+  .stories-track {
+    gap: 14px;
+  }
+}

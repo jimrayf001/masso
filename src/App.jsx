@@ -234,6 +234,33 @@ function App() {
       requestAnimationFrame(() => window.scrollTo(0, parseInt(guardado)))
     }
   }, [cargandoMasajistas, entro])
+    useEffect(() => {
+    const hayVentana = historiaAbierta || quizAbierto || contactoAbierto
+    if (hayVentana) {
+      window.lenis?.stop()
+      document.body.style.overflow = "hidden"
+    } else {
+      window.lenis?.start()
+      document.body.style.overflow = ""
+    }
+  }, [historiaAbierta, quizAbierto, contactoAbierto])
+
+  useEffect(() => {
+    if (!historiaAbierta) return
+    let bloqueado = false
+
+    const alGirar = (e) => {
+      if (bloqueado || Math.abs(e.deltaY) < 10) return
+      const total = historiaAbierta.foto_historia?.length || 0
+      if (total < 2) return
+      bloqueado = true
+      setHistoriaIndice(idx => e.deltaY > 0 ? (idx + 1) % total : (idx - 1 + total) % total)
+      setTimeout(() => { bloqueado = false }, 450)
+    }
+
+    window.addEventListener("wheel", alGirar, { passive: true })
+    return () => window.removeEventListener("wheel", alGirar)
+  }, [historiaAbierta])
   const cargarMasajistas = async () => {
     const { data, error } = await supabase
       .from("masajistas")

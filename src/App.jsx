@@ -819,6 +819,7 @@ function App() {
             exit={{ opacity: 0 }}
             onClick={() => setHistoriaAbierta(null)}
           >
+            {[-2, -1].map(o => renderPreviewHistoria(historiaPersona + o, o))}
             <motion.div
               className="historia-card"
               key={historiaPersona}

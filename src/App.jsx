@@ -797,11 +797,34 @@ function App() {
                   {historiaAbierta.foto_historia.length > 1 && (
                     <button className="historia-flecha historia-flecha-izq" onClick={anteriorImagenHistoria}>‹</button>
                   )}
-                  <img
-                    src={historiaAbierta.foto_historia[historiaIndice]}
-                    alt="Historia"
-                    className="historia-imagen-real"
-                  />
+                  {esVideo(historiaAbierta.foto_historia[historiaIndice]) ? (
+                    <>
+                      <video
+                        key={historiaIndice}
+                        src={historiaAbierta.foto_historia[historiaIndice]}
+                        className="historia-imagen-real"
+                        style={estiloEncuadreHistoria(historiaAbierta, historiaIndice)}
+                        autoPlay
+                        loop
+                        playsInline
+                        muted={historiaSilenciada}
+                      />
+                      <button
+                        className="historia-sonido"
+                        onClick={() => setHistoriaSilenciada(s => !s)}
+                        aria-label={historiaSilenciada ? "Activar sonido" : "Silenciar"}
+                      >
+                        {historiaSilenciada ? "🔇" : "🔊"}
+                      </button>
+                    </>
+                  ) : (
+                    <img
+                      src={historiaAbierta.foto_historia[historiaIndice]}
+                      alt="Historia"
+                      className="historia-imagen-real"
+                      style={estiloEncuadreHistoria(historiaAbierta, historiaIndice)}
+                    />
+                  )}
                   {historiaAbierta.foto_historia.length > 1 && (
                     <button className="historia-flecha historia-flecha-der" onClick={siguienteImagenHistoria}>›</button>
                   )}

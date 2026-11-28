@@ -123,7 +123,8 @@ function PanelMasajista() {
         foto_pos_x: masajistaData.foto_pos_x ?? 50,
         foto_pos_y: masajistaData.foto_pos_y ?? 0,
         foto_zoom: masajistaData.foto_zoom ?? 1,
-        historia_encuadre: masajistaData.historia_encuadre || [],
+        historia_encuadre: historiasLimpias.encuadres,
+        historia_fechas: historiasLimpias.fechas,
       })
       setTienePromo(!!masajistaData.promocion_activa)
 

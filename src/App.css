@@ -2035,3 +2035,19 @@ body {
     left: calc(50% + 410px);
   }
 }
+.historia-header-clicable {
+  cursor: pointer;
+  border-radius: 40px;
+  padding: 4px 12px 4px 4px;
+  margin-left: -4px;
+  width: fit-content;
+  transition: background 0.25s;
+}
+
+.historia-header-clicable:hover {
+  background: rgba(232,200,118,0.1);
+}
+
+.historia-header-clicable:hover .historia-nombre {
+  color: #e8c876;
+}

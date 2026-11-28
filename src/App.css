@@ -1867,3 +1867,78 @@ body {
     max-width: 90px;
   }
 }
+.historia-preview {
+  position: relative;
+  flex-shrink: 0;
+  width: 200px;
+  aspect-ratio: 9 / 14;
+  margin: 0 10px;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  opacity: 0.5;
+  transform: scale(0.88);
+  transition: opacity 0.3s, transform 0.3s;
+  border: 1px solid rgba(232,200,118,0.2);
+}
+
+.historia-preview:hover {
+  opacity: 0.9;
+  transform: scale(0.92);
+}
+
+.historia-preview-lejana {
+  width: 150px;
+  opacity: 0.28;
+  transform: scale(0.8);
+}
+
+.historia-preview img,
+.historia-preview video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.historia-preview-info {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 10px 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+  font-family: sans-serif;
+  font-size: 12px;
+  color: #ffffff;
+}
+
+.historia-preview-info span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.historia-preview .historia-preview-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(232,200,118,0.7);
+}
+
+@media (max-width: 1250px) {
+  .historia-preview-lejana {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .historia-preview {
+    display: none;
+  }
+}

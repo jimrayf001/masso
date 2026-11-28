@@ -777,7 +777,12 @@ function App() {
                   <span className="historia-avatar">{iniciales(historiaAbierta.nombre)}</span>
                 )}
                 <div>
-                  <p className="historia-nombre">{historiaAbierta.nombre}</p>
+                  <p className="historia-nombre">
+                    {historiaAbierta.nombre}
+                    {historiaAbierta.historia_fechas?.[historiaIndice] && (
+                      <span className="historia-tiempo"> · {tiempoDesde(historiaAbierta.historia_fechas[historiaIndice])}</span>
+                    )}
+                  </p>
                   <p className="historia-comuna">📍 {historiaAbierta.comuna}</p>
                 </div>
               </div>

@@ -48,6 +48,7 @@ function PanelMasajista() {
     foto_pos_x: 50,
     foto_pos_y: 0,
     foto_zoom: 1,
+    historia_encuadre: [],
   })
 
   useEffect(() => {

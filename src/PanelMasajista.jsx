@@ -115,7 +115,7 @@ function PanelMasajista() {
         precio: masajistaData.precio || "",
         disponible: masajistaData.disponible,
         foto_perfil: masajistaData.foto_perfil || "",
-        foto_historia: masajistaData.foto_historia || [],
+        foto_historia: historiasLimpias.fotos,
         fotos_local: masajistaData.fotos_local || [],
         promocion_activa: masajistaData.promocion_activa || "",
         descripcion: masajistaData.descripcion || "",

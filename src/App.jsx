@@ -275,10 +275,9 @@ function App() {
 
     const alGirar = (e) => {
       if (bloqueado || Math.abs(e.deltaY) < 10) return
-      const total = historiaAbierta.foto_historia?.length || 0
-      if (total < 2) return
       bloqueado = true
-      setHistoriaIndice(idx => e.deltaY > 0 ? (idx + 1) % total : (idx - 1 + total) % total)
+      if (e.deltaY > 0) siguienteImagenHistoria()
+      else anteriorImagenHistoria()
       setTimeout(() => { bloqueado = false }, 450)
     }
 

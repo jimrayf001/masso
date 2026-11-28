@@ -31,7 +31,7 @@ function PanelMasajista() {
   const [resenas, setResenas] = useState([])
   const [respuestas, setRespuestas] = useState({})
   const [enviandoRespuesta, setEnviandoRespuesta] = useState(null)
-
+  const [historiaAjustando, setHistoriaAjustando] = useState(null)
   const [form, setForm] = useState({
     nombre: "",
     comuna: "Santiago",

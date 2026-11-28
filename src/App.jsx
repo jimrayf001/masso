@@ -380,13 +380,29 @@ function App() {
   }
 
   const siguienteImagenHistoria = () => {
-    if (!historiaAbierta?.foto_historia) return
-    setHistoriaIndice(idx => (idx + 1) % historiaAbierta.foto_historia.length)
+    if (!historiaAbierta) return
+    const total = historiaAbierta.foto_historia?.length || 0
+    if (historiaIndice < total - 1) {
+      setHistoriaIndice(historiaIndice + 1)
+    } else if (historiaPersona < historiasVisibles.length - 1) {
+      setHistoriaPersona(historiaPersona + 1)
+      setHistoriaIndice(0)
+      setHistoriaAbierta(historiasVisibles[historiaPersona + 1])
+    } else {
+      setHistoriaAbierta(null)
+    }
   }
 
   const anteriorImagenHistoria = () => {
-    if (!historiaAbierta?.foto_historia) return
-    setHistoriaIndice(idx => (idx - 1 + historiaAbierta.foto_historia.length) % historiaAbierta.foto_historia.length)
+    if (!historiaAbierta) return
+    if (historiaIndice > 0) {
+      setHistoriaIndice(historiaIndice - 1)
+    } else if (historiaPersona > 0) {
+      const anterior = historiasVisibles[historiaPersona - 1]
+      setHistoriaPersona(historiaPersona - 1)
+      setHistoriaIndice((anterior.foto_historia?.length || 1) - 1)
+      setHistoriaAbierta(anterior)
+    }
   }
 
   const abrirGaleria = (masajista, indiceInicial) => {

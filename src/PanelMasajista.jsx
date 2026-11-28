@@ -235,7 +235,14 @@ const aplicarMarcaAgua = (file) => {
         const url = await subirArchivo(file, "historia")
         nuevasUrls.push(url)
       }
-      setForm(f => ({ ...f, foto_historia: [...f.foto_historia, ...nuevasUrls] }))
+      setForm(f => {
+        const actuales = f.foto_historia.map((_, n) => f.historia_encuadre[n] || { x: 50, y: 50, zoom: 1 })
+        return {
+          ...f,
+          foto_historia: [...f.foto_historia, ...nuevasUrls],
+          historia_encuadre: [...actuales, ...nuevasUrls.map(() => ({ x: 50, y: 50, zoom: 1 }))],
+        }
+      })
     } catch (err) {
       alert("Error al subir imágenes: " + err.message)
     }

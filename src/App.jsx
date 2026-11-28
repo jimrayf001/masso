@@ -711,7 +711,21 @@ function App() {
               </div>
               <button className="modal-cerrar" onClick={() => setHistoriaAbierta(null)}>✕</button>
               <div className="historia-header">
-                <span className="historia-avatar">{iniciales(historiaAbierta.nombre)}</span>
+                {historiaAbierta.foto_perfil ? (
+                  <span className="historia-avatar historia-avatar-foto">
+                    <img
+                      src={historiaAbierta.foto_perfil}
+                      alt={historiaAbierta.nombre}
+                      style={{
+                        objectPosition: `${historiaAbierta.foto_pos_x ?? 50}% ${historiaAbierta.foto_pos_y ?? 0}%`,
+                        transform: `scale(${historiaAbierta.foto_zoom ?? 1})`,
+                        transformOrigin: `${historiaAbierta.foto_pos_x ?? 50}% ${historiaAbierta.foto_pos_y ?? 0}%`,
+                      }}
+                    />
+                  </span>
+                ) : (
+                  <span className="historia-avatar">{iniciales(historiaAbierta.nombre)}</span>
+                )}
                 <div>
                   <p className="historia-nombre">{historiaAbierta.nombre}</p>
                   <p className="historia-comuna">📍 {historiaAbierta.comuna}</p>

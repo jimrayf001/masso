@@ -106,6 +106,7 @@ function PanelMasajista() {
 
     if (masajistaData) {
       setMasajista(masajistaData)
+      const historiasLimpias = limpiarHistorias(masajistaData)
       setForm({
         nombre: masajistaData.nombre || "",
         comuna: masajistaData.comuna || "Santiago",

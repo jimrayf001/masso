@@ -1942,3 +1942,31 @@ body {
     display: none;
   }
 }
+@media (max-width: 768px) {
+  .seccion-masajistas {
+    padding-top: 62px;
+  }
+
+  .stories-wrapper {
+    margin-bottom: 8px;
+  }
+
+  .stories-track {
+    padding-bottom: 6px;
+  }
+
+  .filtros-barra {
+    margin-bottom: 10px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .titulo-grupo-categoria {
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+  }
+
+  .grupo-categoria {
+    margin-bottom: 32px;
+  }
+}

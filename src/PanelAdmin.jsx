@@ -140,7 +140,19 @@ function PanelAdmin() {
 
   const eliminarMasajista = async (id, nombre) => {
     if (!confirm(`¿Eliminar el perfil de ${nombre}? Esta acción no se puede deshacer.`)) return
-    await supabase.from("masajistas").delete().eq("id", id)
+
+    const { data, error } = await supabase
+      .from("masajistas")
+      .delete()
+      .eq("id", id)
+      .select()
+
+    if (error) {
+      alert("No se pudo eliminar: " + error.message)
+    } else if (!data || data.length === 0) {
+      alert("No se eliminó ningún perfil. Revisa los permisos en Supabase.")
+    }
+
     cargarTodo()
   }
 

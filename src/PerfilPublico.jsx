@@ -172,6 +172,12 @@ function PerfilPublico() {
     navigate(-1)
   }
   
+  const irAComentarios = () => {
+    setPestana("comentarios")
+    setTimeout(() => {
+      tabsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+    }, 50)
+  }
   const volverAlListado = () => {
     if (saliendo) return
     setSaliendo(true)

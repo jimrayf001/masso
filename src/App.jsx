@@ -37,7 +37,12 @@ const categoriasInfo = {
   premium: { titulo: "⭐ Selecta", clase: "seccion-premium" },
   basica: { titulo: "Perfiles disponibles", clase: "seccion-basica" },
 }
-
+function tiempoDesde(fecha) {
+  const horas = Math.floor((Date.now() - new Date(fecha).getTime()) / 3600000)
+  if (horas < 1) return "hace unos minutos"
+  if (horas === 1) return "hace 1 h"
+  return `hace ${horas} h`
+}
 function iniciales(nombre) {
   return nombre
     .split(" ")

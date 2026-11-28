@@ -85,6 +85,20 @@ function PerfilPublico() {
     if (!cargando) subirAlInicio()
   }, [cargando])
 
+  useEffect(() => {
+    if (!galeriaAbierta || !visorAbierto) return
+    const alPresionar = (e) => {
+      if (e.key === "ArrowRight") {
+        setGaleriaIndice(idx => (idx + 1) % galeriaAbierta.length)
+      } else if (e.key === "ArrowLeft") {
+        setGaleriaIndice(idx => (idx - 1 + galeriaAbierta.length) % galeriaAbierta.length)
+      } else if (e.key === "Escape") {
+        navigate(-1)
+      }
+    }
+    window.addEventListener("keydown", alPresionar)
+    return () => window.removeEventListener("keydown", alPresionar)
+  }, [galeriaAbierta, visorAbierto])
   const cargarMasajista = async () => {
     const { data, error } = await supabase
       .from("masajistas")

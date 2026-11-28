@@ -16,7 +16,25 @@ const limitesPorCategoria = {
   vip: { fotos: 20, historias: 8 },
 }
 const VEINTICUATRO_HORAS = 24 * 60 * 60 * 1000
+const LIMITE_VIDEO_MB = 15
+const LIMITE_VIDEO_SEGUNDOS = 15
 
+function esVideo(url) {
+  return /\.(mp4|mov|webm|m4v)(\?|$)/i.test(url || "")
+}
+
+function obtenerDuracion(file) {
+  return new Promise((resolve) => {
+    const video = document.createElement("video")
+    video.preload = "metadata"
+    video.onloadedmetadata = () => {
+      URL.revokeObjectURL(video.src)
+      resolve(video.duration)
+    }
+    video.onerror = () => resolve(0)
+    video.src = URL.createObjectURL(file)
+  })
+}
 function limpiarHistorias(m) {
   const fotos = m.foto_historia || []
   const encuadres = m.historia_encuadre || []

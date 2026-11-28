@@ -708,15 +708,32 @@ const aplicarMarcaAgua = (file) => {
                 return (
                   <div key={i} className="historia-item-wrap">
                     <div className="foto-historia-item">
-                      <img
-                        src={url}
-                        alt={`Historia ${i + 1}`}
-                        style={{
-                          objectPosition: `${e.x}% ${e.y}%`,
-                          transform: `scale(${e.zoom})`,
-                          transformOrigin: `${e.x}% ${e.y}%`,
-                        }}
-                      />
+                      {esVideo(url) ? (
+                        <video
+                          src={url}
+                          muted
+                          playsInline
+                          loop
+                          autoPlay
+                          preload="metadata"
+                          style={{
+                            objectPosition: `${e.x}% ${e.y}%`,
+                            transform: `scale(${e.zoom})`,
+                            transformOrigin: `${e.x}% ${e.y}%`,
+                          }}
+                        />
+                      ) : (
+                        <img
+                          src={url}
+                          alt={`Historia ${i + 1}`}
+                          style={{
+                            objectPosition: `${e.x}% ${e.y}%`,
+                            transform: `scale(${e.zoom})`,
+                            transformOrigin: `${e.x}% ${e.y}%`,
+                          }}
+                        />
+                      )}
+                      {esVideo(url) && <span className="historia-tipo">▶ Video</span>}
                       <button type="button" className="btn-quitar-foto" onClick={() => quitarFotoHistoria(i)}>✕</button>
                                             <span className="historia-vence">
                         {(() => {

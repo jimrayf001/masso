@@ -208,6 +208,7 @@ function App() {
   const [historiaIndice, setHistoriaIndice] = useState(0)
     const [historiaPersona, setHistoriaPersona] = useState(0)
   const toqueInicio = useRef(null)
+    const toqueGaleria = useRef(null)
     const [historiaSilenciada, setHistoriaSilenciada] = useState(true)
   const [galeriaAbierta, setGaleriaAbierta] = useState(null)
   const [galeriaIndice, setGaleriaIndice] = useState(0)

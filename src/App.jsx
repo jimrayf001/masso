@@ -1032,6 +1032,14 @@ function App() {
         {galeriaAbierta && (
           <motion.div
             className="visor-imagen-overlay"
+            onTouchStart={(e) => { toqueGaleria.current = e.touches[0].clientX }}
+            onTouchEnd={(e) => {
+              if (toqueGaleria.current === null) return
+              const dx = e.changedTouches[0].clientX - toqueGaleria.current
+              toqueGaleria.current = null
+              if (dx < -50) siguienteFotoGaleria()
+              else if (dx > 50) anteriorFotoGaleria()
+            }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

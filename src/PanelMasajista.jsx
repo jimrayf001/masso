@@ -264,8 +264,22 @@ const aplicarMarcaAgua = (file) => {
     if (files.length === 0) return
 
     if (form.foto_historia.length + files.length > 3) {
-      alert("Máximo 3 imágenes de historia. Elimina alguna antes de subir más.")
+      alert("Máximo 3 historias. Elimina alguna antes de subir más.")
       return
+    }
+
+    for (const file of files) {
+      if (file.type.startsWith("video/")) {
+        if (file.size > LIMITE_VIDEO_MB * 1024 * 1024) {
+          alert(`El video "${file.name}" pesa más de ${LIMITE_VIDEO_MB} MB. Prueba con uno más corto o de menor calidad.`)
+          return
+        }
+        const duracion = await obtenerDuracion(file)
+        if (duracion > LIMITE_VIDEO_SEGUNDOS + 0.5) {
+          alert(`El video "${file.name}" dura más de ${LIMITE_VIDEO_SEGUNDOS} segundos. Recórtalo antes de subirlo.`)
+          return
+        }
+      }
     }
 
     setSubiendoHistoria(true)

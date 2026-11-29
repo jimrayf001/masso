@@ -379,8 +379,8 @@ const aplicarMarcaAgua = (file) => {
     const files = Array.from(e.target.files)
     if (files.length === 0) return
 
-    if (form.fotos_local.length + files.length > 10) {
-      alert("Máximo 10 fotos de la ficha. Elimina alguna antes de subir más.")
+    if (form.fotos_local.length + files.length > limites.fotos) {
+      alert(`Tu plan permite hasta ${limites.fotos} fotos en la ficha. Elimina alguna antes de subir más.`)
       return
     }
 

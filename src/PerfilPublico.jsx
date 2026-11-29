@@ -416,8 +416,8 @@ function PerfilPublico() {
         <div className="perfil-header">
           {masajista.foto_perfil ? (
             <motion.div
-              className="perfil-avatar perfil-avatar-marco"
-              onClick={abrirGaleriaDesdePerfil}
+              className={tieneHistorias ? "perfil-avatar perfil-avatar-marco perfil-avatar-historia" : "perfil-avatar perfil-avatar-marco"}
+              onClick={tieneHistorias ? abrirHistoriasFicha : abrirGaleriaDesdePerfil}
               style={{ scale: avatarEscala, opacity: avatarOpacidad }}
             >
               <img

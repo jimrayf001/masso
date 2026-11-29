@@ -748,7 +748,7 @@ const aplicarMarcaAgua = (file) => {
 
           <div className="panel-card panel-card-full">
             <h3 className="panel-card-titulo">Historias ({form.foto_historia.length}/{limites.historias})</h3>
-            <p className="panel-card-desc">Estas imágenes o videos aparecen cuando alguien hace clic en tu círculo en el carrusel de historias. Puedes subir hasta 3, y cada una dura 24 horas desde que la subes, los videos deben ser en formato MP4 o MOV, de máximo 15 segundos y 15 MB.</p>
+                  <p className="panel-card-desc">Estas imágenes o videos aparecen cuando alguien hace clic en tu círculo en el carrusel de historias. Tu plan permite hasta {limites.historias}, y cada una dura 24 horas desde que la subes. Los videos deben ser en formato MP4 o MOV, de máximo 15 segundos y 15 MB.</p>
 
             <div className="fotos-historia-grid">
               {form.foto_historia.map((url, i) => {

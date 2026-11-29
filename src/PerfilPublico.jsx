@@ -97,6 +97,7 @@ function PerfilPublico() {
   const [guardandoFavorito, setGuardandoFavorito] = useState(false)
   const [saliendo, setSaliendo] = useState(false)
   const tabsRef = useRef(null)
+    const toqueGaleriaFicha = useRef(null)
     const [historiaFichaAbierta, setHistoriaFichaAbierta] = useState(false)
   const [historiaIndiceFicha, setHistoriaIndiceFicha] = useState(0)
   const [historiaSilenciadaFicha, setHistoriaSilenciadaFicha] = useState(true)

@@ -892,7 +892,7 @@ const aplicarMarcaAgua = (file) => {
               ))}
             </div>
 
-            {form.fotos_local.length < 10 && (
+            {form.fotos_local.length < limites.fotos && (
               <label className="btn-upload">
                 {subiendoLocal ? "Subiendo..." : "Agregar fotos"}
                 <input

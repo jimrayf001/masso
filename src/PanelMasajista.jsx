@@ -2,6 +2,7 @@ import { useState, useEffect } from "react"
 import { useNavigate } from "react-router-dom"
 import { motion } from "framer-motion"
 import { supabase } from "./supabaseClient"
+import { limitesPorCategoria } from "./categorias"
 import "./PanelMasajista.css"
 
 const serviciosDisponibles = [

@@ -899,3 +899,115 @@
   padding: 2px 6px;
   border-radius: 4px;
 }
+.categoria-actual {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  margin-bottom: 30px;
+}
+
+/* ESENCIAL: sobrio */
+.categoria-actual-basica {
+  padding: 12px 18px;
+  border: 1px solid rgba(240,235,227,0.18);
+}
+
+.categoria-actual-basica .categoria-actual-nombre {
+  font-size: 15px;
+  color: rgba(240,235,227,0.85);
+}
+
+/* SELECTA: plateado */
+.categoria-actual-premium {
+  padding: 16px 22px;
+  border: 1px solid rgba(200,200,212,0.6);
+  background: linear-gradient(135deg, rgba(200,200,212,0.12), rgba(255,255,255,0.02));
+  box-shadow: 0 0 14px rgba(200,200,212,0.15);
+}
+
+.categoria-actual-premium .categoria-actual-nombre {
+  font-size: 19px;
+  color: #dcdce6;
+}
+
+/* EXCLUSIVA: dorado con brillo */
+.categoria-actual-super-premium {
+  padding: 20px 26px;
+  border: 1.5px solid #e8c876;
+  background: linear-gradient(135deg, rgba(232,200,118,0.18), rgba(10,10,10,0.6));
+  box-shadow: 0 0 22px rgba(232,200,118,0.3);
+}
+
+.categoria-actual-super-premium .categoria-actual-nombre {
+  font-size: 23px;
+  color: #f5d585;
+  font-family: 'Playfair Display', serif;
+}
+
+/* ÉLITE: ostentoso, borde animado y destello */
+.categoria-actual-vip {
+  padding: 26px 30px;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(135deg, #1f1708, #0a0a0a) padding-box,
+    linear-gradient(135deg, #fff3c4, #ffd700, #ff8c00, #ffd700, #fff3c4) border-box;
+  background-size: 100% 100%, 300% 300%;
+  box-shadow: 0 0 30px rgba(255,180,0,0.35), 0 0 70px rgba(255,140,0,0.15);
+  animation: bordeElite 5s linear infinite;
+}
+
+.categoria-actual-vip .categoria-actual-nombre {
+  font-size: 30px;
+  font-weight: 900;
+  font-family: 'Playfair Display', serif;
+  background: linear-gradient(90deg, #fff3c4, #ffd700, #ffb347, #ffd700, #fff3c4);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textoElite 4s linear infinite;
+}
+
+.categoria-actual-vip .categoria-actual-limites {
+  font-size: 13px;
+  opacity: 0.85;
+  color: #fff3c4;
+}
+
+.categoria-actual-vip::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255,243,196,0.25), transparent);
+  animation: destelloElite 3.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes bordeElite {
+  0% { background-position: 0% 0%, 0% 50%; }
+  50% { background-position: 0% 0%, 100% 50%; }
+  100% { background-position: 0% 0%, 0% 50%; }
+}
+
+@keyframes textoElite {
+  to { background-position: 200% center; }
+}
+
+@keyframes destelloElite {
+  0% { left: -60%; }
+  60%, 100% { left: 130%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .categoria-actual-vip,
+  .categoria-actual-vip .categoria-actual-nombre,
+  .categoria-actual-vip::before {
+    animation: none;
+  }
+}

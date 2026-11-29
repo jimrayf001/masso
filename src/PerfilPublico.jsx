@@ -97,6 +97,63 @@ function PerfilPublico() {
   const [guardandoFavorito, setGuardandoFavorito] = useState(false)
   const [saliendo, setSaliendo] = useState(false)
   const tabsRef = useRef(null)
+    const [historiaFichaAbierta, setHistoriaFichaAbierta] = useState(false)
+  const [historiaIndiceFicha, setHistoriaIndiceFicha] = useState(0)
+  const [historiaSilenciadaFicha, setHistoriaSilenciadaFicha] = useState(true)
+  const toqueHistoria = useRef(null)
+
+  const historias = historiasVigentes(masajista)
+  const tieneHistorias = historias.fotos.length > 0
+
+  const abrirHistoriasFicha = () => {
+    setHistoriaIndiceFicha(0)
+    setHistoriaSilenciadaFicha(true)
+    setHistoriaFichaAbierta(true)
+  }
+
+  const cerrarHistoriasFicha = () => setHistoriaFichaAbierta(false)
+
+  const siguienteHistoriaFicha = () => {
+    if (historiaIndiceFicha < historias.fotos.length - 1) {
+      setHistoriaIndiceFicha(historiaIndiceFicha + 1)
+    } else {
+      setHistoriaFichaAbierta(false)
+    }
+  }
+
+  const anteriorHistoriaFicha = () => {
+    if (historiaIndiceFicha > 0) setHistoriaIndiceFicha(historiaIndiceFicha - 1)
+  }
+
+  useEffect(() => {
+    if (!historiaFichaAbierta) return
+    window.lenis?.stop()
+    document.body.style.overflow = "hidden"
+    let bloqueado = false
+
+    const alPresionar = (e) => {
+      if (e.key === "ArrowRight") siguienteHistoriaFicha()
+      else if (e.key === "ArrowLeft") anteriorHistoriaFicha()
+      else if (e.key === "Escape") cerrarHistoriasFicha()
+    }
+
+    const alGirar = (e) => {
+      if (bloqueado || Math.abs(e.deltaY) < 10) return
+      bloqueado = true
+      if (e.deltaY > 0) siguienteHistoriaFicha()
+      else anteriorHistoriaFicha()
+      setTimeout(() => { bloqueado = false }, 450)
+    }
+
+    window.addEventListener("keydown", alPresionar)
+    window.addEventListener("wheel", alGirar, { passive: true })
+    return () => {
+      window.removeEventListener("keydown", alPresionar)
+      window.removeEventListener("wheel", alGirar)
+      window.lenis?.start()
+      document.body.style.overflow = ""
+    }
+  }, [historiaFichaAbierta, historiaIndiceFicha])
   const subirAlInicio = () => {
     if (window.lenis) {
       window.lenis.scrollTo(0, { immediate: true, force: true })

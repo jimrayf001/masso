@@ -2209,3 +2209,10 @@ body {
 .historia-cta {
   text-align: center;
 }
+.historia-card .historia-cta {
+  width: auto;
+  left: 14px;
+  right: 14px;
+  box-sizing: border-box;
+  text-align: center;
+}

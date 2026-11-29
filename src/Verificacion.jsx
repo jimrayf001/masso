@@ -192,7 +192,7 @@ function Verificacion() {
 
                         <div className="verif-campo">
                 <label>Video</label>
-                <p className="verif-desc">Un video corto de tu rostro con tu carnet al lado visible, diciendo tu nombre en voz alta y la siguiente frase: Massochile.cl es solo un intermediario entre los servicios que presto y los clientes finales.</p>
+                <p className="verif-desc">Un video corto de tu rostro con tu carnet al lado visible, diciendo tu nombre en voz alta y la siguiente frase:MASSOCHILE.CL ES SOLO UN INTERMEDIARIO ENTRE LOS SERVICIOS QUE PRESTO Y LOS CLIENTES FINALES.</p>
                 {videoUrl && <p className="verif-archivo-ok">✓ Video cargado</p>}
                 <label className="btn-upload-verif">
                   {subiendoVideo ? "Subiendo..." : videoUrl ? "Cambiar video" : "Subir video"}

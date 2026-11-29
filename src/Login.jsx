@@ -104,6 +104,9 @@ function Login() {
 
   return (
     <div className="login-page">
+      <video className="login-fondo-video" autoPlay muted loop playsInline>
+        <source src="/video01.mp4" type="video/mp4" />
+      </video>
       <div className="login-overlay" />
       <motion.div
         className="login-box"

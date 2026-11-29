@@ -271,7 +271,11 @@ function PerfilPublico() {
   }
 
   const abrirGaleriaDesdeGaleria = (indiceInicial) => {
-    abrirVisor(masajista.fotos_local || [], indiceInicial)
+    const fotos = [
+      ...(masajista.foto_perfil ? [masajista.foto_perfil] : []),
+      ...(masajista.fotos_local || []),
+    ]
+    abrirVisor(fotos, indiceInicial)
   }
 
   const abrirGaleriaDesdePerfil = () => {

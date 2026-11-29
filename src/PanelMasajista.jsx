@@ -9,12 +9,6 @@ const serviciosDisponibles = [
   "Besos en la boca", "Trios", "Fuckface", "Lencería sexy", "Garganta Profunda"
 ]
 
-const limitesPorCategoria = {
-  basica: { fotos: 5, historias: 2 },
-  premium: { fotos: 10, historias: 4 },
-  "super-premium": { fotos: 18, historias: 7 },
-  vip: { fotos: 25, historias: 10 },
-}
 const VEINTICUATRO_HORAS = 24 * 60 * 60 * 1000
 const LIMITE_VIDEO_MB = 15
 const LIMITE_VIDEO_SEGUNDOS = 15

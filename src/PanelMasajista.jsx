@@ -864,7 +864,7 @@ const aplicarMarcaAgua = (file) => {
               </div>
             )}
 
-            {form.foto_historia.length < 3 && (
+            {form.foto_historia.length < limites.historias && (
               <label className="btn-upload">
                 {subiendoHistoria ? "Subiendo..." : "Agregar foto o video"}
                 <input

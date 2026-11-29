@@ -718,7 +718,102 @@ function PerfilPublico() {
           </div>
         )}
       </div>
+      <AnimatePresence>
+        {historiaFichaAbierta && tieneHistorias && (
+          <motion.div
+            className="historia-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={cerrarHistoriasFicha}
+          >
+            <motion.div
+              className="historia-card"
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.9, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              onTouchStart={(e) => { toqueHistoria.current = e.touches[0].clientX }}
+              onTouchEnd={(e) => {
+                if (toqueHistoria.current === null) return
+                const dx = e.changedTouches[0].clientX - toqueHistoria.current
+                toqueHistoria.current = null
+                if (dx < -50) siguienteHistoriaFicha()
+                else if (dx > 50) anteriorHistoriaFicha()
+              }}
+            >
+              <div className="historia-barra-progreso">
+                {historias.fotos.map((_, idx) => (
+                  <span
+                    key={idx}
+                    className={`historia-barra-fill ${idx < historiaIndiceFicha ? "barra-completa" : idx === historiaIndiceFicha ? "barra-activa" : "barra-pendiente"}`}
+                  />
+                ))}
+              </div>
 
+              <button className="modal-cerrar" onClick={cerrarHistoriasFicha}>✕</button>
+
+              <div className="historia-header">
+                {masajista.foto_perfil ? (
+                  <span className="historia-avatar historia-avatar-foto">
+                    <img
+                      src={masajista.foto_perfil}
+                      alt={masajista.nombre}
+                      style={estiloEncuadre({ x: masajista.foto_pos_x ?? 50, y: masajista.foto_pos_y ?? 0, zoom: masajista.foto_zoom ?? 1 })}
+                    />
+                  </span>
+                ) : (
+                  <span className="historia-avatar">{iniciales(masajista.nombre)}</span>
+                )}
+                <div>
+                  <p className="historia-nombre">
+                    {masajista.nombre}
+                    <span className="historia-tiempo"> · {tiempoDesde(historias.fechas[historiaIndiceFicha])}</span>
+                  </p>
+                  <p className="historia-comuna">📍 {masajista.comuna}</p>
+                </div>
+              </div>
+
+              <div className="historia-imagen-wrapper">
+                {historiaIndiceFicha > 0 && (
+                  <button className="historia-flecha historia-flecha-izq" onClick={anteriorHistoriaFicha}>‹</button>
+                )}
+
+                {esVideo(historias.fotos[historiaIndiceFicha]) ? (
+                  <>
+                    <video
+                      key={historiaIndiceFicha}
+                      src={historias.fotos[historiaIndiceFicha]}
+                      className="historia-imagen-real"
+                      style={estiloEncuadre(historias.encuadres[historiaIndiceFicha])}
+                      autoPlay
+                      loop
+                      playsInline
+                      muted={historiaSilenciadaFicha}
+                    />
+                    <button
+                      className="historia-sonido"
+                      onClick={() => setHistoriaSilenciadaFicha(s => !s)}
+                      aria-label={historiaSilenciadaFicha ? "Activar sonido" : "Silenciar"}
+                    >
+                      {historiaSilenciadaFicha ? "🔇" : "🔊"}
+                    </button>
+                  </>
+                ) : (
+                  <img
+                    src={historias.fotos[historiaIndiceFicha]}
+                    alt="Historia"
+                    className="historia-imagen-real"
+                    style={estiloEncuadre(historias.encuadres[historiaIndiceFicha])}
+                  />
+                )}
+
+                <button className="historia-flecha historia-flecha-der" onClick={siguienteHistoriaFicha}>›</button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <AnimatePresence>
         {galeriaAbierta && visorAbierto && (
           <motion.div

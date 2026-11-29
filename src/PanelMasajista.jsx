@@ -880,7 +880,7 @@ const aplicarMarcaAgua = (file) => {
           </div>
 
           <div className="panel-card panel-card-full">
-            <h3 className="panel-card-titulo">Fotos de la ficha ({form.fotos_local.length}/10)</h3>
+             <h3 className="panel-card-titulo">Fotos de la ficha ({form.fotos_local.length}/{limites.fotos})</h3>
             <p className="panel-card-desc">Carga tus fotos mas sensuales:</p>
 
             <div className="fotos-local-grid">

@@ -268,17 +268,17 @@ const aplicarMarcaAgua = (file) => {
   }
 
   const subirArchivo = async (file, carpeta) => {
-    let archivoFinal = file
+    let archivoFinal = await comprimirImagen(file)
 
     if (carpeta === "local") {
       try {
-        archivoFinal = await aplicarMarcaAgua(file)
+        archivoFinal = await aplicarMarcaAgua(archivoFinal)
       } catch (err) {
         console.error("Error al aplicar marca de agua:", err)
       }
     }
 
-    const nombreArchivo = `${usuario.id}/${carpeta}/${Date.now()}-${file.name}`
+    const nombreArchivo = `${usuario.id}/${carpeta}/${Date.now()}-${archivoFinal.name}`
     const { error } = await supabase.storage
       .from("fotos-masajistas")
       .upload(nombreArchivo, archivoFinal)

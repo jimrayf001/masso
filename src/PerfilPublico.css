@@ -1016,3 +1016,23 @@
 .perfil-tabs {
   scroll-margin-top: 80px;
 }
+.perfil-avatar-historia {
+  border-color: #e8c876;
+  box-shadow: 0 0 0 4px #0a0a0a, 0 0 0 7px #e8c876, 0 0 24px rgba(232,200,118,0.55);
+  animation: anilloHistoria 2.6s ease-in-out infinite;
+}
+
+@keyframes anilloHistoria {
+  0%, 100% { box-shadow: 0 0 0 4px #0a0a0a, 0 0 0 7px #e8c876, 0 0 18px rgba(232,200,118,0.35); }
+  50% { box-shadow: 0 0 0 4px #0a0a0a, 0 0 0 7px #f5d585, 0 0 34px rgba(232,200,118,0.75); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .perfil-avatar-historia {
+    animation: none;
+  }
+}
+
+.perfil-publico-page .historia-overlay {
+  z-index: 2000;
+}

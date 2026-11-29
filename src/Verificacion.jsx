@@ -181,7 +181,7 @@ function Verificacion() {
 
             <form onSubmit={enviarVerificacion} className="verif-form">
               <div className="verif-campo">
-                <label>Documento de identidad (foto donde se vea claramente los 4 borden del documento)</label>
+                <label>Documento de identidad (foto donde se vea claramente los 4 bordes del documento)</label>
                 <p className="verif-desc">Debe verse claramente tu nombre, fotografia y numero de RUT.</p>
                 {documentoUrl && <p className="verif-archivo-ok">✓ Documento cargado</p>}
                 <label className="btn-upload-verif">

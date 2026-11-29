@@ -819,6 +819,14 @@ function PerfilPublico() {
         {galeriaAbierta && visorAbierto && (
           <motion.div
             className="visor-imagen-overlay"
+            onTouchStart={(e) => { toqueGaleriaFicha.current = e.touches[0].clientX }}
+            onTouchEnd={(e) => {
+              if (toqueGaleriaFicha.current === null) return
+              const dx = e.changedTouches[0].clientX - toqueGaleriaFicha.current
+              toqueGaleriaFicha.current = null
+              if (dx < -50) siguienteFoto()
+              else if (dx > 50) anteriorFoto()
+            }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}

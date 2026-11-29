@@ -10,10 +10,10 @@ const serviciosDisponibles = [
 ]
 
 const limitesPorCategoria = {
-  basica: { fotos: 5, historias: 1 },
-  premium: { fotos: 10, historias: 3 },
-  "super-premium": { fotos: 15, historias: 5 },
-  vip: { fotos: 20, historias: 8 },
+  basica: { fotos: 5, historias: 2 },
+  premium: { fotos: 10, historias: 4 },
+  "super-premium": { fotos: 18, historias: 7 },
+  vip: { fotos: 25, historias: 10 },
 }
 const VEINTICUATRO_HORAS = 24 * 60 * 60 * 1000
 const LIMITE_VIDEO_MB = 15

@@ -37,7 +37,38 @@ function Estrellas({ calificacion }) {
     </div>
   )
 }
+function esVideo(url) {
+  return /\.(mp4|mov|webm|m4v)(\?|$)/i.test(url || "")
+}
 
+function tiempoDesde(fecha) {
+  const horas = Math.floor((Date.now() - new Date(fecha).getTime()) / 3600000)
+  if (horas < 1) return "hace unos minutos"
+  if (horas === 1) return "hace 1 h"
+  return `hace ${horas} h`
+}
+
+function historiasVigentes(m) {
+  const resultado = { fotos: [], encuadres: [], fechas: [] }
+  if (!m) return resultado
+  const fotos = m.foto_historia || []
+  const encuadres = m.historia_encuadre || []
+  const fechas = m.historia_fechas || []
+  fotos.forEach((url, n) => {
+    const fecha = fechas[n] || m.historia_actualizada_en
+    if (!fecha) return
+    if (Date.now() - new Date(fecha).getTime() >= 24 * 60 * 60 * 1000) return
+    resultado.fotos.push(url)
+    resultado.encuadres.push(encuadres[n] || { x: 50, y: 50, zoom: 1 })
+    resultado.fechas.push(fecha)
+  })
+  return resultado
+}
+
+function estiloEncuadre(e) {
+  const posicion = `${e.x}% ${e.y}%`
+  return { objectPosition: posicion, transform: `scale(${e.zoom})`, transformOrigin: posicion }
+}
 function PerfilPublico() {
   const { id } = useParams()
   const navigate = useNavigate()

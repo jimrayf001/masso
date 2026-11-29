@@ -311,8 +311,8 @@ const aplicarMarcaAgua = (file) => {
     const files = Array.from(e.target.files)
     if (files.length === 0) return
 
-    if (form.foto_historia.length + files.length > 3) {
-      alert("Máximo 3 historias. Elimina alguna antes de subir más.")
+    if (form.foto_historia.length + files.length > limites.historias) {
+      alert(`Tu plan permite hasta ${limites.historias} historias. Elimina alguna antes de subir más.`)
       return
     }
 

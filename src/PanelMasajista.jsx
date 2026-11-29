@@ -174,7 +174,54 @@ function PanelMasajista() {
       return { ...f, servicios: nuevos, servicio: nuevos.join(" · ") }
     })
   }
+  const comprimirImagen = (file) => {
+    return new Promise((resolve) => {
+      if (!file.type.startsWith("image/") || file.type === "image/gif") {
+        resolve(file)
+        return
+      }
 
+      const img = new Image()
+      const url = URL.createObjectURL(file)
+
+      img.onload = () => {
+        const MAXIMO = 1600
+        let ancho = img.width
+        let alto = img.height
+
+        if (ancho > MAXIMO || alto > MAXIMO) {
+          const escala = MAXIMO / Math.max(ancho, alto)
+          ancho = Math.round(ancho * escala)
+          alto = Math.round(alto * escala)
+        }
+
+        const canvas = document.createElement("canvas")
+        canvas.width = ancho
+        canvas.height = alto
+        const ctx = canvas.getContext("2d")
+        ctx.fillStyle = "#000000"
+        ctx.fillRect(0, 0, ancho, alto)
+        ctx.drawImage(img, 0, 0, ancho, alto)
+
+        canvas.toBlob((blob) => {
+          URL.revokeObjectURL(url)
+          if (!blob || blob.size >= file.size) {
+            resolve(file)
+            return
+          }
+          const nombre = file.name.replace(/\.[^.]+$/, "") + ".jpg"
+          resolve(new File([blob], nombre, { type: "image/jpeg" }))
+        }, "image/jpeg", 0.82)
+      }
+
+      img.onerror = () => {
+        URL.revokeObjectURL(url)
+        resolve(file)
+      }
+
+      img.src = url
+    })
+  }
 const aplicarMarcaAgua = (file) => {
     return new Promise((resolve, reject) => {
       const img = new Image()

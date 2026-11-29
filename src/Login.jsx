@@ -190,6 +190,12 @@ function Login() {
               placeholder="Confirmar correo electrónico"
               value={confirmarEmail}
               onChange={(e) => setConfirmarEmail(e.target.value)}
+              onPaste={(e) => {
+                e.preventDefault()
+                setError("Escribe el correo nuevamente, sin copiarlo ni pegarlo.")
+              }}
+              onDrop={(e) => e.preventDefault()}
+              autoComplete="off"
               required
             />
             <input

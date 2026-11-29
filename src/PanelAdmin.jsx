@@ -236,7 +236,24 @@ function PanelAdmin() {
               <span className="stat-label">Por verificar</span>
             </div>
           </div>
-
+          <div className="admin-categorias">
+            <h3 className="admin-categorias-titulo">Beneficios por categoría de ficha</h3>
+            <div className="admin-categorias-grid">
+              {ordenCategorias.map(cat => (
+                <div key={cat} className={`admin-cat-card admin-cat-${cat}`}>
+                  <span className="admin-cat-nombre">{infoCategorias[cat].nombre}</span>
+                  <ul>
+                    <li>📸 {infoCategorias[cat].fotos} fotos en la ficha</li>
+                    <li>🎞️ {infoCategorias[cat].historias} historias (fotos o videos)</li>
+                    <li>📍 {infoCategorias[cat].posicion}</li>
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="admin-categorias-nota">
+              Las historias duran 24 horas. Si bajas a una masajista de categoría, conserva lo que ya subió, pero no puede agregar más hasta quedar bajo el nuevo límite.
+            </p>
+          </div>
           <div className="admin-tabs-vista">
             <button
               className={vista === "verificaciones" ? "tab-vista-activo" : ""}

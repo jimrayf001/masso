@@ -69,6 +69,7 @@ function PanelMasajista() {
   const [respuestas, setRespuestas] = useState({})
   const [enviandoRespuesta, setEnviandoRespuesta] = useState(null)
   const [historiaAjustando, setHistoriaAjustando] = useState(null)
+  const limites = limitesPorCategoria[masajista?.categoria || "basica"] || limitesPorCategoria.basica
   const [form, setForm] = useState({
     nombre: "",
     comuna: "Santiago",

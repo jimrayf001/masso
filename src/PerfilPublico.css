@@ -1036,3 +1036,84 @@
 .perfil-publico-page .historia-overlay {
   z-index: 2000;
 }
+@media (min-width: 769px) {
+  .historia-card {
+    max-width: 440px;
+    height: 86vh;
+    max-height: 820px;
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .historia-imagen-wrapper {
+    flex: 1;
+    min-height: 0;
+    border-radius: 8px;
+  }
+
+  .historia-imagen-real {
+    height: 100%;
+    max-height: none;
+  }
+
+  .historia-header {
+    margin-bottom: 14px;
+  }
+
+  .historia-cta {
+    margin-top: 14px;
+  }
+
+  .historia-preview-izq1 {
+    right: calc(50% + 240px);
+  }
+
+  .historia-preview-izq2 {
+    right: calc(50% + 450px);
+  }
+
+  .historia-preview-der1 {
+    left: calc(50% + 240px);
+  }
+
+  .historia-preview-der2 {
+    left: calc(50% + 450px);
+  }
+}
+
+@media (max-width: 1350px) {
+  .historia-preview-lejana {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .historia-overlay {
+    padding: 8px;
+  }
+
+  .historia-card {
+    height: 92vh;
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .historia-imagen-wrapper {
+    flex: 1;
+    min-height: 0;
+    border-radius: 6px;
+  }
+
+  .historia-imagen-real {
+    height: 100%;
+    max-height: none;
+  }
+
+  .historia-header {
+    margin-bottom: 10px;
+  }
+
+  .historia-cta {
+    margin-top: 10px;
+  }
+}

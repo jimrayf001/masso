@@ -170,7 +170,7 @@ function Verificacion() {
             <p className="verif-sub">
               {rechazado
                 ? "Tu solicitud anterior fue rechazada. Revisa la información y vuelve a enviarla."
-                : "Antes de publicarte en Masso, necesitamos verificar tu identidad y tu lugar de trabajo."}
+                : "Antes de publicarte en Masso, necesitamos verificar tu identidad."}
             </p>
 
             {rechazado && (

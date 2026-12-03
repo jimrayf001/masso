@@ -20,7 +20,13 @@ function PanelAdmin() {
   const [masajistas, setMasajistas] = useState([])
   const [pendientes, setPendientes] = useState([])
   const [mensajesContacto, setMensajesContacto] = useState([])
-    const [estadisticasTodas, setEstadisticasTodas] = useState([])
+
+  const [cargando, setCargando] = useState(true)
+  const [filtro, setFiltro] = useState("todas")
+  const [busqueda, setBusqueda] = useState("")
+  const [vista, setVista] = useState("verificaciones")
+  const [cargandoDoc, setCargandoDoc] = useState(null)
+  const [estadisticasTodas, setEstadisticasTodas] = useState([])
   const [diasStats, setDiasStats] = useState(30)
 
   useEffect(() => {
@@ -31,12 +37,6 @@ function PanelAdmin() {
     }
     cargar()
   }, [vista, diasStats])
-  const [cargando, setCargando] = useState(true)
-  const [filtro, setFiltro] = useState("todas")
-  const [busqueda, setBusqueda] = useState("")
-  const [vista, setVista] = useState("verificaciones")
-  const [cargandoDoc, setCargandoDoc] = useState(null)
-
   useEffect(() => {
     verificarAcceso()
   }, [])

@@ -284,6 +284,12 @@ function PanelAdmin() {
             >
               💬 Mensajes {mensajesContacto.filter(m => !m.leido).length > 0 && `(${mensajesContacto.filter(m => !m.leido).length})`}
             </button>
+                        <button
+              className={vista === "estadisticas" ? "tab-vista-activo" : ""}
+              onClick={() => setVista("estadisticas")}
+            >
+              📊 Estadísticas
+            </button>
           </div>
 
           {vista === "verificaciones" && (

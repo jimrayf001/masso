@@ -150,6 +150,12 @@ function PanelMasajista() {
         .order("created_at", { ascending: false })
 
       setResenas(resenasData || [])
+      
+      const { data: statsData } = await supabase.rpc("estadisticas_ficha", {
+        p_masajista_id: masajistaData.id,
+        p_dias: 30,
+      })
+      setEstadisticas(statsData?.[0] || null)
     } else if (perfilData) {
       setForm(f => ({ ...f, nombre: perfilData.nombre || "" }))
     }

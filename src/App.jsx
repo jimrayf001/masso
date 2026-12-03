@@ -862,6 +862,9 @@ function App() {
             <motion.div
               className="historia-card"
               key={historiaPersona}
+                            onPointerDown={() => setHistoriaPausada(true)}
+              onPointerUp={() => setHistoriaPausada(false)}
+              onPointerLeave={() => setHistoriaPausada(false)}
               onTouchStart={(e) => { toqueInicio.current = e.touches[0].clientX }}
               onTouchEnd={(e) => {
                 if (toqueInicio.current === null) return

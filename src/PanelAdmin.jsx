@@ -20,6 +20,17 @@ function PanelAdmin() {
   const [masajistas, setMasajistas] = useState([])
   const [pendientes, setPendientes] = useState([])
   const [mensajesContacto, setMensajesContacto] = useState([])
+    const [estadisticasTodas, setEstadisticasTodas] = useState([])
+  const [diasStats, setDiasStats] = useState(30)
+
+  useEffect(() => {
+    if (vista !== "estadisticas") return
+    const cargar = async () => {
+      const { data } = await supabase.rpc("estadisticas_todas", { p_dias: diasStats })
+      setEstadisticasTodas(data || [])
+    }
+    cargar()
+  }, [vista, diasStats])
   const [cargando, setCargando] = useState(true)
   const [filtro, setFiltro] = useState("todas")
   const [busqueda, setBusqueda] = useState("")

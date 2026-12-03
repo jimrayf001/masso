@@ -931,8 +931,9 @@ function App() {
                         className="historia-imagen-real"
                         style={estiloEncuadreHistoria(historiaAbierta, historiaIndice)}
                         autoPlay
-                        loop
                         playsInline
+                        ref={videoHistoriaRef}
+                        onLoadedMetadata={(e) => setDuracionHistoria(Math.min(e.currentTarget.duration || 5, 15))}
                         muted={historiaSilenciada}
                       />
                       <button

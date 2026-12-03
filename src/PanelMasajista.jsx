@@ -524,7 +524,34 @@ const aplicarMarcaAgua = (file) => {
               </span>
             </div>
           )}
-
+          {estadisticas && (
+            <div className="stats-masajista">
+              <p className="stats-masajista-titulo">Tu ficha en los últimos 30 días</p>
+              <div className="stats-masajista-grid">
+                <div className="stat-m">
+                  <span className="stat-m-numero">{estadisticas.visitas}</span>
+                  <span className="stat-m-label">👁 Visitas</span>
+                </div>
+                <div className="stat-m">
+                  <span className="stat-m-numero">{estadisticas.whatsapp}</span>
+                  <span className="stat-m-label">💬 Contactos por WhatsApp</span>
+                </div>
+                <div className="stat-m">
+                  <span className="stat-m-numero">{estadisticas.historias}</span>
+                  <span className="stat-m-label">🎞 Vistas de historias</span>
+                </div>
+                <div className="stat-m">
+                  <span className="stat-m-numero">{estadisticas.favoritos}</span>
+                  <span className="stat-m-label">♡ En favoritos</span>
+                </div>
+              </div>
+              {estadisticas.visitas > 0 && (
+                <p className="stats-masajista-nota">
+                  El {Math.round((estadisticas.whatsapp / estadisticas.visitas) * 100)}% de quienes vieron tu ficha te escribió por WhatsApp.
+                </p>
+              )}
+            </div>
+          )}
           <div className="panel-grid">
             <div className="panel-card">
               <h3 className="panel-card-titulo">Información pública</h3>

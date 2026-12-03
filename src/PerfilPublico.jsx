@@ -172,6 +172,13 @@ function PerfilPublico() {
   }, [id])
 
   useEffect(() => {
+    if (masajista) registrarEvento(masajista, "visita", { unaVezPorSesion: true })
+  }, [masajista?.id])
+
+  useEffect(() => {
+    if (historiaFichaAbierta && masajista) registrarEvento(masajista, "historia", { unaVezPorSesion: true })
+  }, [historiaFichaAbierta])
+  useEffect(() => {
     if (!cargando) subirAlInicio()
   }, [cargando])
 

@@ -1020,6 +1020,7 @@ function App() {
                     
                     <a
                       href={generarLinkWhatsapp(perfilAbierto.whatsapp)}
+                                          onClick={() => registrarEvento(perfilAbierto, "whatsapp")}
                     target="_blank"
                     rel="noreferrer"
                     className="btn-primary large full btn-whatsapp"

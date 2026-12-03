@@ -316,6 +316,17 @@ function App() {
   useEffect(() => {
     if (perfilAbierto) registrarEvento(perfilAbierto, "visita", { unaVezPorSesion: true })
   }, [perfilAbierto?.id])
+    useEffect(() => {
+    setDuracionHistoria(5)
+    setHistoriaPausada(false)
+  }, [historiaIndice, historiaPersona, historiaAbierta?.id])
+
+  useEffect(() => {
+    const video = videoHistoriaRef.current
+    if (!video) return
+    if (historiaPausada) video.pause()
+    else video.play().catch(() => {})
+  }, [historiaPausada])
   const cargarMasajistas = async () => {
     const { data, error } = await supabase
       .from("masajistas")

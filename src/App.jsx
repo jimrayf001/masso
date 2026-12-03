@@ -306,6 +306,13 @@ function App() {
     window.addEventListener("keydown", alPresionar)
     return () => window.removeEventListener("keydown", alPresionar)
   }, [galeriaAbierta])
+    useEffect(() => {
+    if (historiaAbierta) registrarEvento(historiaAbierta, "historia", { unaVezPorSesion: true })
+  }, [historiaAbierta?.id])
+
+  useEffect(() => {
+    if (perfilAbierto) registrarEvento(perfilAbierto, "visita", { unaVezPorSesion: true })
+  }, [perfilAbierto?.id])
   const cargarMasajistas = async () => {
     const { data, error } = await supabase
       .from("masajistas")

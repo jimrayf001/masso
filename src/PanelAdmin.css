@@ -556,3 +556,6 @@
     grid-template-columns: 1fr;
   }
 }
+.stats-periodo {
+  margin-bottom: 20px;
+}

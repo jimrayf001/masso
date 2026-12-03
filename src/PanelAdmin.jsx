@@ -449,7 +449,73 @@ function PanelAdmin() {
               )}
             </div>
           )}
+          {vista === "estadisticas" && (
+            <div>
+              <div className="admin-filtros stats-periodo">
+                {[7, 30, 90].map(d => (
+                  <button
+                    key={d}
+                    className={diasStats === d ? "filtro-activo" : ""}
+                    onClick={() => setDiasStats(d)}
+                  >
+                    Últimos {d} días
+                  </button>
+                ))}
+              </div>
 
+              <div className="admin-stats">
+                <div className="stat-card">
+                  <span className="stat-numero">{estadisticasTodas.reduce((s, f) => s + Number(f.visitas), 0)}</span>
+                  <span className="stat-label">Visitas a fichas</span>
+                </div>
+                <div className="stat-card">
+                  <span className="stat-numero stat-verde">{estadisticasTodas.reduce((s, f) => s + Number(f.whatsapp), 0)}</span>
+                  <span className="stat-label">Contactos WhatsApp</span>
+                </div>
+                <div className="stat-card">
+                  <span className="stat-numero stat-amarillo">{estadisticasTodas.reduce((s, f) => s + Number(f.historias), 0)}</span>
+                  <span className="stat-label">Vistas de historias</span>
+                </div>
+                <div className="stat-card">
+                  <span className="stat-numero">{estadisticasTodas.reduce((s, f) => s + Number(f.favoritos), 0)}</span>
+                  <span className="stat-label">Favoritos</span>
+                </div>
+              </div>
+
+              {estadisticasTodas.length === 0 ? (
+                <p className="admin-vacio">Aún no hay datos para este período.</p>
+              ) : (
+                <div className="admin-tabla-wrapper">
+                  <table className="admin-tabla">
+                    <thead>
+                      <tr>
+                        <th>Ficha</th>
+                        <th>Categoría</th>
+                        <th>Visitas</th>
+                        <th>WhatsApp</th>
+                        <th>% contacto</th>
+                        <th>Historias</th>
+                        <th>Favoritos</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {estadisticasTodas.map((f) => (
+                        <tr key={f.masajista_id}>
+                          <td>{f.nombre}</td>
+                          <td>{infoCategorias[f.categoria || "basica"]?.nombre}</td>
+                          <td>{f.visitas}</td>
+                          <td>{f.whatsapp}</td>
+                          <td>{Number(f.visitas) > 0 ? `${Math.round((Number(f.whatsapp) / Number(f.visitas)) * 100)}%` : "—"}</td>
+                          <td>{f.historias}</td>
+                          <td>{f.favoritos}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+            </div>
+          )}
           {vista === "mensajes" && (
             <div>
               {mensajesContacto.length === 0 ? (

@@ -876,16 +876,16 @@ function App() {
               onClick={(e) => e.stopPropagation()}
             >
               <div className="historia-barra-progreso">
-                {historiaAbierta.foto_historia && historiaAbierta.foto_historia.length > 0 ? (
-                  historiaAbierta.foto_historia.map((_, idx) => (
+                {(historiaAbierta.foto_historia || []).map((_, idx) => (
+                  <span key={idx} className="historia-barra-fill barra-pendiente">
                     <span
-                      key={idx}
-                      className={`historia-barra-fill ${idx < historiaIndice ? "barra-completa" : idx === historiaIndice ? "barra-activa" : "barra-pendiente"}`}
+                      key={idx === historiaIndice ? `${historiaPersona}-${historiaIndice}` : idx}
+                      className={`historia-barra-avance ${idx < historiaIndice ? "avance-completo" : idx === historiaIndice ? "avance-activo" : ""} ${historiaPausada ? "avance-pausado" : ""}`}
+                      style={idx === historiaIndice ? { animationDuration: `${duracionHistoria}s` } : undefined}
+                      onAnimationEnd={idx === historiaIndice ? siguienteImagenHistoria : undefined}
                     />
-                  ))
-                ) : (
-                  <span className="historia-barra-fill barra-activa" />
-                )}
+                  </span>
+                ))}
               </div>
               <button className="modal-cerrar" onClick={() => setHistoriaAbierta(null)}>✕</button>
               <div className="historia-header historia-header-clicable" onClick={irAFichaDesdeHistoria} title="Ver perfil">

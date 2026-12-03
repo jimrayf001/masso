@@ -2216,3 +2216,36 @@ body {
   box-sizing: border-box;
   text-align: center;
 }
+.historia-barra-fill {
+  position: relative;
+  overflow: hidden;
+}
+
+.historia-barra-avance {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  background: #ffffff;
+  border-radius: 3px;
+}
+
+.avance-completo {
+  width: 100%;
+}
+
+.avance-activo {
+  animation-name: avanceHistoria;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.avance-pausado {
+  animation-play-state: paused;
+}
+
+@keyframes avanceHistoria {
+  from { width: 0; }
+  to { width: 100%; }
+}
